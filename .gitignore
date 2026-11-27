@@ -10,3 +10,7 @@ Desktop.ini
 # Local server / tooling noise
 node_modules/
 *.log
+
+# cPanel drops these into the docroot; they belong to the server, not the repo
+.user.ini
+php.ini
