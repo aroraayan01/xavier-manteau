@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<script>!function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("has-motion");setTimeout(function(){if(!window.__motionReady)d.classList.remove("has-motion")},4000)}catch(e){}}(document.documentElement);</script>
 </head>
 <body>
 
@@ -135,7 +137,7 @@
     <h3>Your bag</h3>
     <button type="button" data-close-bag>Close</button>
   </div>
-  <div class="drawer-body" data-bag-body></div>
+  <div class="drawer-body" data-bag-body data-lenis-prevent></div>
   <div class="drawer-foot">
     <div class="drawer-total"><span>Subtotal</span><span data-bag-total>€0</span></div>
     <button class="btn btn--solid btn--block" type="button" data-checkout disabled>Continue</button>
@@ -146,5 +148,9 @@
 
 <script src="assets/js/products.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>

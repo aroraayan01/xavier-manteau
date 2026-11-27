@@ -54,6 +54,44 @@ deliberate, so please do not "improve" them back:
 - **Locale stated** in the top bar and footer, as a currency line.
 - Shipping terms are plain sentences. Nothing counts down.
 
+## Motion and film
+
+The homepage runs as a campaign: an opening curtain, a full-bleed film hero, a
+word-by-word statement, a clip-revealed lookbook with parallax, a pinned
+horizontal collection, a pinned three-step product story whose image changes
+with each step, and a film band that opens from inset to full-bleed. Every other
+page gets smooth scrolling, parallax and reveals.
+
+- **Libraries** — GSAP 3.13, ScrollTrigger and Lenis, vendored under
+  `assets/js/vendor/`. No CDN at runtime. GSAP 3.13 is free for all use,
+  including commercial.
+- **Engine** — `assets/js/motion.js` and `assets/css/motion.css`, kept apart
+  from the base so the motion layer can be removed in one go.
+- **Load order** — `products.js`, `main.js`, the three vendor files, then
+  `motion.js`. main.js renders the product cards first; motion.js measures
+  them afterwards.
+- **The pin goes first.** ScrollTrigger measures triggers in creation order,
+  and the horizontal pin adds roughly the track's width in scroll spacing.
+  Any trigger created before it fires that many pixels early. It is created
+  before everything else on purpose; do not move it.
+- **Fails safe.** Each page's `<head>` adds `html.has-motion` before first paint
+  and removes it after four seconds unless motion.js confirms, so a failed
+  vendor download cannot leave content clipped and invisible.
+- **Reduced motion** — with `prefers-reduced-motion` set, none of it runs, films
+  do not autoplay, and the page is static and complete.
+- **Films** play only while on screen and pause when scrolled past. Below-fold
+  films do not download until reached. The hero has a pause control (WCAG
+  2.2.2). On phones the pins stand down: the collection becomes a swipe strip and
+  the story stacks.
+- **Curtain** — homepage only, once per browser session.
+
+Films live in `assets/video/` with a poster frame each. They are Pexels stock,
+trimmed, colour-graded to one warm desaturated look so they read as a single
+campaign, stripped of audio and encoded for the web (hero 1.4 MB, stitch 2.4 MB,
+model 1.8 MB). To regrade or re-encode, the ffmpeg recipe is in the commit that
+added them. A sewing-machine clip was deliberately rejected: the copy says
+every seam is stitched by hand.
+
 ## Where to edit things
 
 - **The collection** — `assets/js/products.js`. One array. Prices are plain
@@ -105,7 +143,10 @@ order.**
   the time, but none of it can stay in a live shop.
 - Product names, prices, dimensions, materials and atelier attributions are all
   invented.
-- Replace the stock photography with your own.
+- Replace the stock photography and film with your own. The campaign models
+  are Unsplash stock and the films Pexels stock; both licences permit commercial
+  use, but neither shows your goods, and the campaign captions name products
+  the models are not actually carrying.
 - Wire the appointment and correspondence forms to a real endpoint.
 - Add the Privacy, Terms, Right of withdrawal and Cookie pages the footer links.
 - Connect a payment provider, or keep checkout closed and take orders by

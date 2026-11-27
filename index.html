@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-curtain>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,12 +10,24 @@
 <meta property="og:description" content="A leather house founded in Paris in 1987. Cut and saddle-stitched by hand.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xomexo.com/">
-<meta property="og:image" content="https://xomexo.com/assets/img/lx/hero.jpg">
+<meta property="og:image" content="https://xomexo.com/assets/img/lx/models/copper.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/video/hero.jpg" as="image">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<script>
+  /* Set motion state before first paint. If motion.js has not confirmed within
+     four seconds (a vendor file failed to load), drop it so nothing stays hidden. */
+  !function (d) { try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    d.classList.add('has-motion');
+    if (d.hasAttribute('data-curtain') && !sessionStorage.getItem('xo-opened')) d.classList.add('is-opening');
+    setTimeout(function () { if (!window.__motionReady) d.classList.remove('has-motion', 'is-opening'); }, 4000);
+  } catch (e) {} }(document.documentElement);
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,12 +36,13 @@
   "url": "https://xomexo.com/",
   "logo": "https://xomexo.com/assets/img/favicon.svg",
   "foundingDate": "1987",
-  "email": "hello@xomexo.com",
-  "sameAs": []
+  "email": "hello@xomexo.com"
 }
 </script>
 </head>
 <body>
+
+<div class="curtain" aria-hidden="true"><div class="curtain-word"><span>Xomexo</span></div></div>
 
 <div class="topbar">Complimentary insured delivery worldwide &nbsp;&nbsp;·&nbsp;&nbsp; Shipping to France (EUR €)</div>
 
@@ -54,13 +67,22 @@
   </header>
 
   <section class="hero">
-    <img src="assets/img/lx/hero.jpg" alt="A man carrying a leather bag on a city street" fetchpriority="high">
+    <div class="hero-media">
+      <video id="hero-film" data-film autoplay muted loop playsinline preload="auto" poster="assets/video/hero.jpg" aria-hidden="true">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="wrap hero-inner">
-      <p class="label">Winter 2026</p>
-      <h1>Made to be carried for thirty years</h1>
+      <p class="label">Winter 2026 &nbsp;·&nbsp; The Campaign</p>
+      <h1>
+        <span class="line"><span>Made to be carried</span></span>
+        <span class="line"><span>for thirty years</span></span>
+      </h1>
       <p class="lede">Bags, small leather goods and travel, cut and saddle-stitched by hand in Paris and Florence.</p>
       <a class="link" href="collections.html">Discover the collection</a>
     </div>
+    <button class="film-toggle" type="button" data-film-toggle="hero-film">Pause film</button>
+    <span class="scroll-cue" aria-hidden="true">Scroll</span>
   </section>
 
 </div>
@@ -69,66 +91,120 @@
 
   <!-- statement -->
   <section class="section">
-    <div class="wrap narrow" style="text-align:center">
-      <p class="label">Maison Xomexo &nbsp;·&nbsp; Depuis 1987</p>
-      <p class="statement" style="max-width:28ch;margin-inline:auto">We make a small number of things, slowly, and repair them for as long as you own them.</p>
-    </div>
-  </section>
-
-  <!-- collection tiles -->
-  <section class="section section--half">
     <div class="wrap">
-      <div class="tiles">
-        <a class="tile reveal" href="collections.html?c=bags">
-          <div class="tile-media"><img src="assets/img/lx/vallon.jpg" alt="A grained calfskin tote"></div>
-          <div class="tile-body"><h3>Bags</h3><span>Five pieces</span></div>
-        </a>
-        <a class="tile reveal" href="collections.html?c=slg">
-          <div class="tile-media"><img src="assets/img/lx/anselme.jpg" alt="Bridle leather belts with brass buckles"></div>
-          <div class="tile-body"><h3>Small Leather Goods</h3><span>Five pieces</span></div>
-        </a>
-        <a class="tile reveal" href="collections.html?c=travel">
-          <div class="tile-media"><img src="assets/img/lx/tournon.jpg" alt="A leather cabin trunk"></div>
-          <div class="tile-body"><h3>Travel</h3><span>Two pieces</span></div>
-        </a>
-      </div>
+      <p class="label" style="text-align:center">Maison Xomexo &nbsp;·&nbsp; Depuis 1987</p>
+      <p class="words" data-words>We make a small number of things, slowly, and we repair them for as long as you own them.</p>
     </div>
   </section>
 
-  <!-- winter selection -->
-  <section class="section">
+  <!-- campaign -->
+  <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="head head--split">
         <div>
-          <p class="label">The Winter Selection</p>
-          <h2>Three to begin with</h2>
+          <p class="label">The Winter Campaign</p>
+          <h2><span class="line"><span>Carried, not kept</span></span></h2>
         </div>
-        <a class="link" href="collections.html">View all</a>
+        <a class="link" href="collections.html?c=bags">The bags</a>
       </div>
-      <div class="grid" data-featured="sevigne,almora,perret"></div>
+
+      <div class="campaign">
+        <a class="look look--a" href="product.html?id=sevigne">
+          <div class="look-media"><img src="assets/img/lx/models/copper.jpg" alt="A woman in a brown suit holding a leather top-handle bag against a copper wall"></div>
+          <p class="look-cap"><span>Look 01</span><b>Sévigné Top Handle</b></p>
+        </a>
+        <a class="look look--b" href="product.html?id=corbet">
+          <div class="look-media"><img src="assets/img/lx/models/madrid.jpg" alt="A man in a dark coat holding a cognac leather attaché behind his back"></div>
+          <p class="look-cap"><span>Look 02</span><b>Corbet Attaché</b></p>
+        </a>
+        <a class="look look--c" href="product.html?id=almora">
+          <div class="look-media"><img src="assets/img/lx/models/stairs-2.jpg" alt="A man in a long coat on a staircase, carrying a tan leather bag"></div>
+          <p class="look-cap"><span>Look 03</span><b>Almora Weekender</b></p>
+        </a>
+        <a class="look look--d" href="product.html?id=rive">
+          <div class="look-media"><img src="assets/img/lx/models/street.jpg" alt="A woman in a grey coat carrying a leather shoulder bag in the street"></div>
+          <p class="look-cap"><span>Look 04</span><b>Rive Shoulder Bag</b></p>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- savoir-faire -->
+  <!-- the collection, travelling sideways -->
+  <section class="hscroll" aria-label="The collection">
+    <div class="hscroll-inner">
+      <div class="wrap hscroll-head">
+        <div>
+          <p class="label">The Collection</p>
+          <h2>Bags and travel</h2>
+        </div>
+        <a class="link" href="collections.html">View all twelve</a>
+      </div>
+      <div class="hscroll-track" data-hscroll="sevigne,vallon,corbet,rive,bastide,almora,tournon"></div>
+      <div class="hprogress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- one piece, taken apart -->
+  <section class="section story">
+    <div class="wrap story-grid">
+      <div class="story-sticky">
+        <div class="story-frame">
+          <img class="is-on" src="assets/img/lx/corbet.jpg" alt="The Corbet Attaché in Acajou bridle leather">
+          <img src="assets/img/lx/bench.jpg" alt="A pricking iron and a hand-stitched leather card case on the bench" loading="lazy">
+          <img src="assets/img/lx/detail.jpg" alt="Close detail of a leather bag's hardware and edge finish" loading="lazy">
+          <span class="story-count" aria-hidden="true">01 / 03</span>
+        </div>
+      </div>
+      <div class="story-steps">
+        <div class="story-step is-on">
+          <p class="num">01</p>
+          <p class="label">The Corbet Attaché</p>
+          <h3>The hide</h3>
+          <p>English bridle leather, curried with tallow and cod oil by a house in Northamptonshire that has done nothing else since 1840. It is stiff when new and takes about a year to learn your hand.</p>
+        </div>
+        <div class="story-step">
+          <p class="num">02</p>
+          <h3>The stitch</h3>
+          <p>Two needles, one waxed linen thread, every stitch locked from both sides. The gusset alone takes four hours. A machine seam is a chain; cut one link and it runs. This one does not.</p>
+        </div>
+        <div class="story-step">
+          <p class="num">03</p>
+          <h3>The furniture</h3>
+          <p>Solid brass, cast in our own moulds and stitched through rather than riveted, so that in thirty years the handle can be taken off, the leather replaced, and the same brass put back.</p>
+          <p style="margin-top:1rem"><a class="link" href="product.html?id=corbet">Discover the Corbet &nbsp;·&nbsp; €2.650</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- film -->
+  <section class="film">
+    <div class="film-frame">
+      <video data-film muted loop playsinline preload="none" poster="assets/video/stitch.jpg" aria-hidden="true">
+        <source src="assets/video/stitch.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="film-inner">
+      <p class="label">Savoir-faire</p>
+      <p class="statement">Two needles. One thread. Nine times slower.</p>
+      <p style="margin-top:2.2rem"><a class="link" href="maison.html#atelier">Inside the atelier</a></p>
+    </div>
+  </section>
+
+  <!-- portrait film beside copy -->
   <section class="section section--bone">
     <div class="wrap split">
-      <div class="split-media reveal"><img src="assets/img/lx/atelier-2.jpg" alt="An artisan at the bench in the atelier"></div>
-      <div class="split-body reveal">
-        <p class="label">Savoir-faire</p>
-        <h2>Two needles, one thread</h2>
-        <p>Every seam on every piece we make is saddle-stitched by hand. Two needles pass through the same hole from opposite sides, locking each stitch independently. A machine seam is a chain: cut one stitch and it unravels. This one does not.</p>
-        <p>It is roughly nine times slower than machine stitching, which is the whole reason the collection is twelve pieces rather than two hundred.</p>
-        <a class="link" href="maison.html">Inside the atelier</a>
+      <div class="split-media parallax">
+        <video data-film muted loop playsinline preload="none" poster="assets/video/model.jpg" aria-hidden="true">
+          <source src="assets/video/model.mp4" type="video/mp4">
+        </video>
       </div>
-    </div>
-  </section>
-
-  <!-- band -->
-  <section class="band">
-    <img src="assets/img/lx/texture.jpg" alt="">
-    <div class="band-inner">
-      <p class="label">The hide</p>
-      <p class="statement">We buy from four tanneries. We have changed one of them in thirty-nine years.</p>
+      <div class="split-body" data-fade>
+        <p class="label">On the shoulder</p>
+        <h2>Soft enough to forget, made to remember</h2>
+        <p>Unlined calf and brushed goatskin, cut to collapse when empty and hold their line when full. They darken where your hand falls and soften where the strap rests, and after a year they belong to nobody else.</p>
+        <a class="link" href="collections.html?c=bags">The bags</a>
+      </div>
     </div>
   </section>
 
@@ -138,7 +214,7 @@
       <div class="head head--split">
         <div>
           <p class="label">Small Leather Goods</p>
-          <h2>The pieces bought first</h2>
+          <h2><span class="line"><span>The pieces bought first</span></span></h2>
         </div>
         <a class="link" href="collections.html?c=slg">View all</a>
       </div>
@@ -146,38 +222,24 @@
     </div>
   </section>
 
-  <!-- personalisation -->
-  <section class="section section--bone">
-    <div class="wrap split split--reverse">
-      <div class="split-media reveal"><img src="assets/img/lx/bench.jpg" alt="Tools and thread on the workbench"></div>
-      <div class="split-body reveal">
-        <p class="label">Personalisation</p>
-        <h2>Three initials, pressed in brass</h2>
-        <p>Any piece in the collection may be blind-embossed or foiled in gold with up to three initials. The type is brass, set one letter at a time and pressed hot into the leather. There is no charge for it.</p>
-        <p>Request it at checkout, or speak with a client adviser who will take the detail by telephone.</p>
-        <a class="link" href="services.html">Client services</a>
-      </div>
-    </div>
-  </section>
-
   <!-- services -->
-  <section class="section">
+  <section class="section section--bone">
     <div class="wrap">
       <div class="services">
-        <div class="service reveal">
+        <div class="service" data-fade>
           <h3>Appointments</h3>
           <p>An hour with a client adviser at rue de Sévigné or by video, to see the hides and handle the pieces before choosing.</p>
           <a class="link" href="services.html#appointment">Book</a>
         </div>
-        <div class="service reveal">
+        <div class="service" data-fade>
           <h3>Repairs &amp; restoration</h3>
           <p>We re-edge, re-stitch, re-line and repolish anything we have made, at any age. Most work is done within four weeks.</p>
           <a class="link" href="services.html#repairs">Enquire</a>
         </div>
-        <div class="service reveal">
-          <h3>Special order</h3>
-          <p>A piece from the collection in a hide or colour we do not hold. Twelve to sixteen weeks, from the atelier that made the original.</p>
-          <a class="link" href="services.html#special-order">Enquire</a>
+        <div class="service" data-fade>
+          <h3>Personalisation</h3>
+          <p>Up to three initials, blind-embossed or foiled in gold with brass type set by hand. On any piece, at no charge.</p>
+          <a class="link" href="services.html#contact">Enquire</a>
         </div>
       </div>
     </div>
@@ -257,7 +319,7 @@
     <h3>Your bag</h3>
     <button type="button" data-close-bag>Close</button>
   </div>
-  <div class="drawer-body" data-bag-body></div>
+  <div class="drawer-body" data-bag-body data-lenis-prevent></div>
   <div class="drawer-foot">
     <div class="drawer-total"><span>Subtotal</span><span data-bag-total>€0</span></div>
     <button class="btn btn--solid btn--block" type="button" data-checkout disabled>Continue</button>
@@ -268,5 +330,9 @@
 
 <script src="assets/js/products.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>

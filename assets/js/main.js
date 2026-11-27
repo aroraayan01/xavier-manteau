@@ -107,12 +107,14 @@
     if (!d) return;
     d.classList.add('is-open'); if (s) s.classList.add('is-open');
     d.setAttribute('aria-hidden', 'false');
+    if (window.__lenis) window.__lenis.stop(); // keep the page still behind the drawer
   }
   function closeDrawer() {
     var d = $('[data-drawer]'), s = $('[data-scrim]');
     if (!d) return;
     d.classList.remove('is-open'); if (s) s.classList.remove('is-open');
     d.setAttribute('aria-hidden', 'true');
+    if (window.__lenis) window.__lenis.start();
   }
 
   /* ---------------------------------------------------------------- toast */
@@ -156,6 +158,27 @@
     $$('[data-featured]').forEach(function (el) {
       var ids = (el.getAttribute('data-featured') || '').split(',').filter(Boolean);
       renderInto(el, ids.length ? ids.map(byId).filter(Boolean) : PRODUCTS.slice(0, 3));
+    });
+  }
+
+  /* ------------------------------------------- horizontal collection row
+     Plain cards, no .reveal: motion.js pins and moves the whole track, and
+     without motion the row is an ordinary horizontally scrolling strip. */
+
+  function initHScroll() {
+    $$('[data-hscroll]').forEach(function (el) {
+      var ids = (el.getAttribute('data-hscroll') || '').split(',').filter(Boolean);
+      var list = ids.length ? ids.map(byId).filter(Boolean) : PRODUCTS;
+      el.innerHTML = list.map(function (p, i) {
+        return '<a class="hcard" href="product.html?id=' + p.id + '">' +
+          '<span class="hcard-index">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+          '<div class="pcard-media"><img src="' + p.img + '" alt="' + p.name + '"></div>' +
+          '<div class="pcard-body">' +
+            '<h3 class="pcard-name">' + p.name + '</h3>' +
+            '<p class="pcard-meta">' + p.material + ' &middot; ' + p.colour + '</p>' +
+            '<p class="pcard-price">' + money(p.price) + '</p>' +
+          '</div></a>';
+      }).join('');
     });
   }
 
@@ -298,6 +321,7 @@
     try { localStorage.removeItem('xomexo.cart.v1'); } catch (e) {} // retired key
 
     initFeatured();
+    initHScroll();
     initCollection();
     initProduct();
     initStickyHeader();

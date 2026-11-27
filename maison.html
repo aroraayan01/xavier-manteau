@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<script>!function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("has-motion");setTimeout(function(){if(!window.__motionReady)d.classList.remove("has-motion")},4000)}catch(e){}}(document.documentElement);</script>
 </head>
 <body>
 
@@ -45,7 +47,7 @@
 
   <section class="section" style="padding-top:0">
     <div class="wrap split">
-      <div class="split-media split-media--wide reveal"><img src="assets/img/lx/atelier-1.jpg" alt="The cutting bench, with tools laid out"></div>
+      <div class="split-media split-media--wide parallax reveal"><img src="assets/img/lx/atelier-1.jpg" alt="The cutting bench, with tools laid out"></div>
       <div class="split-body reveal">
         <p class="label">Our history</p>
         <h2>It began as a repair bench</h2>
@@ -66,7 +68,7 @@
 
   <section class="section" id="atelier">
     <div class="wrap split split--reverse">
-      <div class="split-media reveal"><img src="assets/img/lx/atelier-2.jpg" alt="An artisan working at the bench"></div>
+      <div class="split-media parallax reveal"><img src="assets/img/lx/atelier-2.jpg" alt="An artisan working at the bench"></div>
       <div class="split-body reveal">
         <p class="label">The atelier</p>
         <h2>Eleven people, two rooms</h2>
@@ -79,7 +81,7 @@
 
   <section class="section section--bone" id="hides">
     <div class="wrap split">
-      <div class="split-media reveal"><img src="assets/img/lx/texture.jpg" alt="The grain of a vegetable-tanned hide"></div>
+      <div class="split-media parallax reveal"><img src="assets/img/lx/texture.jpg" alt="The grain of a vegetable-tanned hide"></div>
       <div class="split-body reveal">
         <p class="label">The hides</p>
         <h2>Four tanneries. One change in thirty-nine years.</h2>
@@ -169,7 +171,7 @@
     <h3>Your bag</h3>
     <button type="button" data-close-bag>Close</button>
   </div>
-  <div class="drawer-body" data-bag-body></div>
+  <div class="drawer-body" data-bag-body data-lenis-prevent></div>
   <div class="drawer-foot">
     <div class="drawer-total"><span>Subtotal</span><span data-bag-total>€0</span></div>
     <button class="btn btn--solid btn--block" type="button" data-checkout disabled>Continue</button>
@@ -180,5 +182,9 @@
 
 <script src="assets/js/products.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>
