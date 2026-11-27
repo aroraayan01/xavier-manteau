@@ -1,83 +1,115 @@
-# Xomexo — handmade home decor storefront
+# Xomexo — maison de maroquinerie
 
 Static storefront for **xomexo.com**. Plain HTML, CSS and vanilla JS. No build
 step, no dependencies, no server-side code. Deploys by copying files.
+
+Rebuilt November 2026 from an Indian handicrafts shop into a European luxury
+leather house. The old pages are gone; `.htaccess` 301s the retired URLs.
 
 ## Pages
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: hero, USP strip, category tiles, bestsellers, new arrivals, brand section, reviews, blog, newsletter |
-| `shop.html` | Catalogue with working category/price filters and sorting |
-| `product.html` | Product detail, driven by `?id=` (e.g. `product.html?id=kt-11`) |
-| `about.html` | Company story, sourcing process, artisan profiles |
-| `contact.html` | Contact form, office details, map, FAQ |
-| `404.html` | Not-found page |
+| `index.html` | Full-bleed hero, statement, category tiles, two edited product rows, savoir-faire and personalisation spreads, a full-bleed band, services, correspondence sign-up |
+| `collections.html` | All twelve pieces, with a category rail |
+| `product.html` | Product detail, driven by `?id=` (e.g. `product.html?id=corbet`) |
+| `maison.html` | History, the ateliers, the hides |
+| `services.html` | Appointments, repairs, special order, delivery and returns, contact |
+| `404.html` | Not found |
 
-## What actually works
+Retired, with 301s in `.htaccess`: `shop.html` → `collections.html`,
+`about.html` → `maison.html`, `contact.html` → `services.html`.
 
-- **Cart** — add, increase, decrease, remove, subtotal, slide-out drawer.
-  Persisted in `localStorage` (`xomexo.cart.v1`), survives reloads.
-- **Filters and sorting** — multi-select category and price, four sort orders,
-  live count, empty state. The chosen category is written to the URL, so
-  `shop.html?cat=textiles` is shareable and the filter box reflects it on load.
-- **Product pages** — one data file feeds the grid, the detail page and the cart.
-  Each product page also injects Product schema (price, availability, rating).
-- **Responsive** — nav collapses to a burger below 860px.
-- **Accessibility** — focus rings, `aria-current`, labelled icon buttons, alt
-  text, `prefers-reduced-motion` respected.
+## What works
 
-Checkout, search, login and the two forms are front-end only. They show a
-confirmation message; nothing is submitted anywhere yet.
+- **Bag** — add, increase, decrease, remove, subtotal, slide-out drawer,
+  persisted in `localStorage` (`xomexo.bag.v1`). Lines whose product no longer
+  exists are dropped on load, so a catalogue change cannot corrupt a saved bag.
+- **Category rail** — filters the collection, writes `?c=bags` to the URL, and
+  restores from that URL on load.
+- **Product pages** — one data file feeds the grid, the detail page and the bag.
+  Each page emits Product JSON-LD in EUR.
+- **Responsive** — nav collapses to a burger below 960px.
+- **Accessibility** — focus rings, `aria-current`, `aria-pressed` on the rail,
+  alt text, `prefers-reduced-motion` respected.
+
+Checkout, search and the two forms are front-end only. They acknowledge and send
+nothing.
+
+## The design rules this site follows
+
+Modelled on Valextra, Moynat, Connolly and Smythson. The conventions are
+deliberate, so please do not "improve" them back:
+
+- **No conversion furniture.** No sale badges, star ratings, review counts,
+  discount strikethroughs, stock-urgency lines, trust-badge strips, or a
+  newsletter that offers a percentage off. These are the clearest mass-market
+  tells there are.
+- **One-word calls to action.** Discover, Explore, View all, Sign up, Enquire.
+- **Prices plain**, euro sign first, European thousands separator, no decimals
+  and no "from": `€2.650`.
+- **Heritage as a dated fact**, not an adjective: "Depuis 1987".
+- **Service in the navigation**, not buried in the footer: appointments,
+  repairs, special order, personalisation.
+- **Locale stated** in the top bar and footer, as a currency line.
+- Shipping terms are plain sentences. Nothing counts down.
 
 ## Where to edit things
 
-- **Products** — `assets/js/products.js`. One array of objects. Add, remove or
-  reprice there and every page follows. Prices are plain rupee integers; change
-  `money()` in `assets/js/main.js` for another currency.
-- **Colours, fonts, spacing** — the `:root` variables at the top of
-  `assets/css/style.css`.
-- **Copy** — directly in the HTML. Header, footer and cart drawer are duplicated
-  across the pages, so a nav change means editing each file.
-- **Photos** — `assets/img/photos/`. Keep the same filenames when replacing.
+- **The collection** — `assets/js/products.js`. One array. Prices are plain
+  integers in euros; `money()` in `assets/js/main.js` formats them.
+- **Colour, type, spacing** — the `:root` block at the top of
+  `assets/css/style.css`. Near-black on white and bone, Cormorant Garamond for
+  display, Jost for everything else. There is no accent colour, on purpose.
+- **Copy** — in the HTML. Header, footer and bag drawer are duplicated across
+  the six pages, so a nav change means editing each file.
+- **Photographs** — `assets/img/lx/`. Keep the filenames when replacing.
 
 ## Photography
 
-Product and lifestyle photos are stock images from Unsplash, downloaded into the
-repo so the site has no external image dependency. The Unsplash License allows
-commercial use without attribution.
+Stock images from Unsplash, downloaded into the repo so the site has no external
+image dependency. The Unsplash License permits commercial use without
+attribution.
 
-They are stand-ins. They show similar products, not the actual stock, and the
-same images appear on other sites. Replace them with your own photography before
-you promote the site.
+They are stand-ins. They show similar goods, not your stock, and the same images
+appear on other sites. For a house positioned at these prices, the photography
+is the product — replace it before you promote anything.
 
-`logo.svg`, `favicon.svg` and `map.svg` are drawn in-house. The map is a stylised
-illustration, not a real map; swap it for an embedded map or a real one before
-launch.
+Note: Unsplash now puts its website behind a browser challenge. The CDN at
+`images.unsplash.com/photo-<id>` is still open, so to add images, find the photo
+page, take the CDN path from its og:image tag, and fetch that directly.
 
 ## Deploying
 
-The site is served from `/home/grapme/public_html/xomexo.com` on the cPanel box,
-attached to this repo. To deploy:
+Served from `/home/grapme/public_html/xomexo.com` on the cPanel box, which is a
+git checkout of this repo:
 
 ```bash
 su - grapme -c 'cd ~/public_html/xomexo.com && git pull'
 ```
 
-`.htaccess` (included) enables gzip and caching, sets the 404 page, and lets
-`/shop` resolve to `/shop.html`. Update `robots.txt` and `sitemap.xml` if pages
-are added or the domain changes.
+Do not pull as root; suexec will not serve root-owned files.
 
-## Before this trades as a real shop
+## Before this trades
 
-- **Replace the placeholder business details.** The GSTIN
-  (`07AABCX1234M1Z5`), the Nehru Place address, the phone number and the
-  `hello@ / trade@ / makers@` addresses are invented. They appear in every page
-  footer, on `contact.html` and in the JSON-LD on the home page.
-- **Replace the placeholder statistics and reviews.** Artisan counts, order
-  counts, ratings, review quotes and artisan names are sample copy. Publishing
-  them as-is would be a false claim about the business.
-- Replace the stock photography with your own product shots.
-- Wire the contact and newsletter forms to a real endpoint.
-- Add the Privacy Policy and Terms pages the footer already links to.
-- Connect a payment provider, or move the catalogue onto a hosted cart.
+**Everything below is invented placeholder copy. It is a factual claim about a
+real registered company and must be replaced or removed before the site takes an
+order.**
+
+- **The European heritage is fiction.** "Maison Xomexo, Paris", "Depuis 1987",
+  the 1987 repair-bench origin story, the 1993 first billfold, the rue de
+  Sévigné salon, the Florence atelier on Via dei Serragli, the Paris telephone
+  number, "eleven people", "four tanneries", "thirty-nine years", the
+  Northamptonshire currier. The company behind this domain is registered in New
+  Delhi. This framing was chosen deliberately, with the fabrication flagged at
+  the time, but none of it can stay in a live shop.
+- Product names, prices, dimensions, materials and atelier attributions are all
+  invented.
+- Replace the stock photography with your own.
+- Wire the appointment and correspondence forms to a real endpoint.
+- Add the Privacy, Terms, Right of withdrawal and Cookie pages the footer links.
+- Connect a payment provider, or keep checkout closed and take orders by
+  telephone as the drawer currently says.
+
+The mailbox is real: `hello@xomexo.com`, with `trade@` and `makers@` forwarding
+into it. SPF, DKIM and DMARC are published.

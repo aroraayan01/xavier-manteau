@@ -3,145 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product | Xomexo</title>
-<meta name="description" content="Handmade home decor from Xomexo, with full product details, materials, dimensions, care instructions and the name of the artisan who made it.">
+<title>Xomexo</title>
+<meta name="description" content="A piece from the Xomexo collection, with its leather, dimensions, savoir-faire and care set out in full.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-<div class="announce">Free shipping on orders above <b>₹2,500</b> &nbsp;|&nbsp; Easy 15-day returns</div>
+<div class="topbar">Complimentary insured delivery worldwide &nbsp;&nbsp;·&nbsp;&nbsp; Shipping to France (EUR €)</div>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">
-      <img src="assets/img/logo.svg" alt="">
-      <span class="brand-name">xome<span>xo</span></span>
-    </a>
+    <a class="brand" href="index.html">Xomexo<small>Paris</small></a>
     <nav class="nav" data-nav aria-label="Primary">
-      <a href="shop.html">Shop All</a>
-      <a href="shop.html?cat=pottery">Pottery</a>
-      <a href="shop.html?cat=textiles">Textiles</a>
-      <a href="shop.html?cat=metal">Brass &amp; Copper</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact</a>
+      <a href="collections.html?c=bags">Bags</a>
+      <a href="collections.html?c=slg">Small Leather Goods</a>
+      <a href="collections.html?c=travel">Travel</a>
+      <a href="maison.html">The Maison</a>
+      <a href="services.html">Services</a>
     </nav>
-    <div class="header-actions">
-      <button class="icon-btn" type="button" aria-label="Search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      </button>
-      <button class="icon-btn" type="button" aria-label="My account">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-      </button>
-      <button class="icon-btn" type="button" aria-label="Open cart" data-open-cart>
-        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12H7.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="cart-count" data-cart-count style="display:none">0</span>
-      </button>
-      <button class="icon-btn burger" type="button" aria-label="Menu" aria-expanded="false" data-burger>
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+    <div class="utils">
+      <a class="util-hide" href="services.html#appointment">Appointments</a>
+      <button type="button" data-open-bag>Bag<span class="bag-count" data-bag-count style="display:none">0</span></button>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Menu">Menu</button>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="wrap" style="padding-top:2rem">
-    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="shop.html">Shop</a> &nbsp;/&nbsp; <span data-crumb-name>Product</span></p>
+  <div class="wrap" style="padding-top:clamp(2rem,4vw,3.5rem)">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="collections.html">Collection</a> &nbsp;/&nbsp; <span data-crumb>Piece</span></p>
   </div>
 
-  <section class="section section--tight">
+  <section class="section" style="padding-top:0">
     <div class="wrap pdp" data-pdp>
-      <noscript><p>Please enable JavaScript to view this product, or <a href="shop.html">go back to the shop</a>.</p></noscript>
+      <noscript><p class="lede">This page needs JavaScript. <a href="collections.html">Return to the collection</a>.</p></noscript>
     </div>
   </section>
 
-  <section class="trust">
-    <div class="wrap trust-grid">
-      <div class="trust-item"><strong>Free Shipping</strong><span>On orders above ₹2,500</span></div>
-      <div class="trust-item"><strong>Dispatched in 2 Days</strong><span>Delivered in 3 to 6 days</span></div>
-      <div class="trust-item"><strong>Easy Returns</strong><span>15 days from delivery</span></div>
-      <div class="trust-item"><strong>Damage Replaced Free</strong><span>Report within 72 hours</span></div>
+  <section class="section section--bone">
+    <div class="wrap">
+      <div class="services">
+        <div class="service">
+          <h3>Complimentary delivery</h3>
+          <p>Insured and tracked worldwide, in a flannel bag inside a lidded box. Two working days within the European Union.</p>
+        </div>
+        <div class="service">
+          <h3>Thirty-day returns</h3>
+          <p>Complimentary within the European Union, unworn and in its box. Personalised and special-order pieces excepted.</p>
+        </div>
+        <div class="service">
+          <h3>Repaired for life</h3>
+          <p>We re-edge, re-stitch and repolish anything we have made, at any age, whether or not you are the original owner.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="head head--split">
         <div>
-          <p class="eyebrow">Related Products</p>
-          <h2>You may also like</h2>
+          <p class="label">Also from the collection</p>
+          <h2>You may consider</h2>
         </div>
-        <a class="link-underline" href="shop.html">View All Products &rarr;</a>
+        <a class="link" href="collections.html">View all</a>
       </div>
-      <div class="product-grid" data-related></div>
+      <div class="grid" data-related></div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-about">
-        <a class="brand" href="index.html" style="margin-bottom:1rem">
-          <img src="assets/img/logo.svg" alt="">
-          <span class="brand-name">xome<span>xo</span></span>
-        </a>
-        <p>Handmade home decor and Indian handicrafts, sourced directly from artisan families. A unit of Xomexo Crafts Pvt. Ltd., New Delhi.</p>
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="index.html">Xomexo<small>Paris</small></a>
+        <p>A leather house founded in Paris in 1987. Cut, stitched and finished by hand in our Paris and Florence ateliers.</p>
       </div>
       <div>
-        <h4>Shop</h4>
+        <h4>Collections</h4>
         <ul>
-          <li><a href="shop.html">All Products</a></li>
-          <li><a href="shop.html?cat=pottery">Pottery &amp; Ceramics</a></li>
-          <li><a href="shop.html?cat=textiles">Textiles</a></li>
-          <li><a href="shop.html?cat=metal">Brass &amp; Copper</a></li>
-          <li><a href="shop.html?cat=wood">Woodwork</a></li>
+          <li><a href="collections.html">All pieces</a></li>
+          <li><a href="collections.html?c=bags">Bags</a></li>
+          <li><a href="collections.html?c=slg">Small leather goods</a></li>
+          <li><a href="collections.html?c=travel">Travel</a></li>
         </ul>
       </div>
       <div>
-        <h4>Information</h4>
+        <h4>Client services</h4>
         <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="about.html#artisans">Our Artisans</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="contact.html">Bulk &amp; Corporate Orders</a></li>
+          <li><a href="services.html#appointment">Book an appointment</a></li>
+          <li><a href="services.html#repairs">Repairs and restoration</a></li>
+          <li><a href="services.html#special-order">Special order</a></li>
+          <li><a href="services.html#delivery">Delivery and returns</a></li>
+          <li><a href="services.html#contact">Contact us</a></li>
         </ul>
       </div>
       <div>
-        <h4>Customer Care</h4>
+        <h4>The Maison</h4>
         <ul>
-          <li><a href="contact.html#faq">Shipping &amp; Delivery</a></li>
-          <li><a href="contact.html#faq">Returns &amp; Refunds</a></li>
-          <li><a href="#">Track Your Order</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="maison.html">Our history</a></li>
+          <li><a href="maison.html#atelier">The atelier</a></li>
+          <li><a href="maison.html#hides">The hides</a></li>
+          <li><a href="services.html#boutiques">Boutiques</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of sale</a></li>
+          <li><a href="#">Right of withdrawal</a></li>
+          <li><a href="#">Cookie policy</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> Xomexo Crafts Pvt. Ltd. All rights reserved.</span>
-      <div class="pay"><span>UPI</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net Banking</span></div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Xomexo</span>
+      <span>Shipping to France (EUR €)</span>
     </div>
   </div>
 </footer>
 
-<div class="drawer-backdrop" data-drawer-backdrop></div>
-<aside class="drawer" data-drawer aria-hidden="true" aria-label="Shopping cart">
+<div class="scrim" data-scrim></div>
+<aside class="drawer" data-drawer aria-hidden="true" aria-label="Shopping bag">
   <div class="drawer-head">
-    <h3>Your Cart</h3>
-    <button class="icon-btn" type="button" aria-label="Close cart" data-close-cart>
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+    <h3>Your bag</h3>
+    <button type="button" data-close-bag>Close</button>
   </div>
-  <div class="drawer-body" data-cart-body></div>
+  <div class="drawer-body" data-bag-body></div>
   <div class="drawer-foot">
-    <div class="drawer-total"><span>Subtotal</span><strong data-cart-total>₹0</strong></div>
-    <p class="form-note" style="margin-top:0">Shipping and taxes calculated at checkout.</p>
-    <button class="btn btn--primary btn--block" type="button" data-checkout disabled>Proceed to Checkout</button>
+    <div class="drawer-total"><span>Subtotal</span><span data-bag-total>€0</span></div>
+    <button class="btn btn--solid btn--block" type="button" data-checkout disabled>Continue</button>
   </div>
 </aside>
 
