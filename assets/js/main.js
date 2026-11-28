@@ -11,8 +11,8 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-  // €2.950 — euro sign first, European thousands separator, no decimals.
-  function money(n) { return '€' + Number(n).toLocaleString('de-DE'); }
+  // $5,200 — Australian dollars, comma thousands separator, no decimals.
+  function money(n) { return '$' + Number(n).toLocaleString('en-AU'); }
 
   function byId(id) {
     for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
@@ -248,7 +248,7 @@
         '<p class="pdp-avail">' + avail + '</p>' +
         '<div class="acc">' +
           '<details open><summary>Description</summary><div class="acc-body">' + p.description + '</div></details>' +
-          '<details><summary>Savoir-faire</summary><div class="acc-body">' + p.savoir + '</div></details>' +
+          '<details><summary>The craft</summary><div class="acc-body">' + p.savoir + '</div></details>' +
           '<details><summary>Materials &amp; dimensions</summary><div class="acc-body"><ul class="spec">' +
             '<li><span>Leather</span><span>' + p.material + '</span></li>' +
             '<li><span>Colour</span><span>' + p.colour + '</span></li>' +
@@ -257,7 +257,7 @@
           '</ul></div></details>' +
           '<details><summary>Care</summary><div class="acc-body">' + p.care + '</div></details>' +
           '<details><summary>Personalisation</summary><div class="acc-body">Up to three initials may be blind-embossed or foiled in gold at no charge. Add a note at checkout or speak with a client adviser. Personalised pieces cannot be exchanged.</div></details>' +
-          '<details><summary>Delivery &amp; returns</summary><div class="acc-body">Complimentary insured delivery worldwide, and complimentary returns within thirty days within the European Union. Each piece travels in a flannel bag inside a lidded box.</div></details>' +
+          '<details><summary>Delivery &amp; returns</summary><div class="acc-body">Complimentary insured delivery worldwide, and complimentary returns within thirty days within Australia. Each piece travels in a flannel bag inside a lidded box.</div></details>' +
         '</div>' +
       '</div>';
 
@@ -269,7 +269,7 @@
       name: p.name, image: location.origin + '/' + p.img, description: p.lead,
       brand: { '@type': 'Brand', name: 'Xavier Manteau' }, material: p.material,
       offers: {
-        '@type': 'Offer', priceCurrency: 'EUR', price: p.price,
+        '@type': 'Offer', priceCurrency: 'AUD', price: p.price,
         availability: 'https://schema.org/InStock'
       }
     });

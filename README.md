@@ -1,10 +1,10 @@
-# Xavier Manteau — maison de maroquinerie
+# Xavier Manteau — leather house, Melbourne
 
 Static storefront for **xomexo.com**. Plain HTML, CSS and vanilla JS. No build
 step, no dependencies, no server-side code. Deploys by copying files.
 
-Rebuilt November 2026 from an Indian handicrafts shop into a European luxury
-leather house, and renamed from Xomexo to **Xavier Manteau** on 2026-11-28. The
+Rebuilt November 2026 from an Indian handicrafts shop into a luxury
+leather house (set in Paris at first, moved to Melbourne and AUD on 2026-11-28), and renamed from Xomexo to **Xavier Manteau** on 2026-11-28. The
 domain is still `xomexo.com` and the mailbox is still `hello@xomexo.com`: the
 brand changed, the infrastructure did not. The old pages are gone; `.htaccess` 301s the retired URLs.
 
@@ -30,7 +30,7 @@ Retired, with 301s in `.htaccess`: `shop.html` → `collections.html`,
 - **Category rail** — filters the collection, writes `?c=bags` to the URL, and
   restores from that URL on load.
 - **Product pages** — one data file feeds the grid, the detail page and the bag.
-  Each page emits Product JSON-LD in EUR.
+  Each page emits Product JSON-LD in AUD.
 - **Responsive** — nav collapses to a burger below 960px.
 - **Accessibility** — focus rings, `aria-current`, `aria-pressed` on the rail,
   alt text, `prefers-reduced-motion` respected.
@@ -48,9 +48,9 @@ deliberate, so please do not "improve" them back:
   newsletter that offers a percentage off. These are the clearest mass-market
   tells there are.
 - **One-word calls to action.** Discover, Explore, View all, Sign up, Enquire.
-- **Prices plain**, euro sign first, European thousands separator, no decimals
-  and no "from": `€2.650`.
-- **Heritage as a dated fact**, not an adjective: "Depuis 1987".
+- **Prices plain**, Australian dollars, comma thousands separator, no decimals
+  and no "from": `$4,650`.
+- **Heritage as a dated fact**, not an adjective: "Since 1987".
 - **Service in the navigation**, not buried in the footer: appointments,
   repairs, special order, personalisation.
 - **Locale stated** in the top bar and footer, as a currency line.
@@ -97,7 +97,7 @@ every seam is stitched by hand.
 ## Where to edit things
 
 - **The collection** — `assets/js/products.js`. One array. Prices are plain
-  integers in euros; `money()` in `assets/js/main.js` formats them.
+  integers in Australian dollars; `money()` in `assets/js/main.js` formats them.
 - **Colour, type, spacing** — the `:root` block at the top of
   `assets/css/style.css`. Near-black on white and bone, Cormorant Garamond for
   display, Jost for everything else. There is no accent colour, on purpose.
@@ -136,21 +136,23 @@ Do not pull as root; suexec will not serve root-owned files.
 real registered company and must be replaced or removed before the site takes an
 order.**
 
-- **The European heritage is fiction.** "Maison Xavier Manteau, Paris" (a person's name as a house name reads as a real founder called Xavier Manteau), "Depuis 1987",
-  the 1987 repair-bench origin story, the 1993 first billfold, the rue de
-  Sévigné salon, the Florence atelier on Via dei Serragli, the Paris telephone
-  number, "eleven people", "four tanneries", "thirty-nine years", the
+- **The heritage is fiction.** "Xavier Manteau, Melbourne" (a person's name as a house name reads as a real founder called Xavier Manteau), "Since 1987",
+  the 1987 repair-bench origin story, the 1993 first billfold, the Flinders Lane
+  salon (the street is real, the address is not), the Florence atelier on Via dei Serragli, the telephone
+  number (+61 3 7010 4412 is in the range ACMA reserves for fiction, so it rings nowhere), "eleven people", "four tanneries", "thirty-nine years", the
   Northamptonshire currier. The company behind this domain is registered in New
   Delhi. This framing was chosen deliberately, with the fabrication flagged at
   the time, but none of it can stay in a live shop.
 - Product names, prices, dimensions, materials and atelier attributions are all
-  invented.
+  invented. The AUD prices are the old euro prices times about 1.75, rounded.
+  The payment answer says prices include GST, which is only true once the
+  business is registered for GST in Australia.
 - Replace the stock photography and film with your own. The campaign models
   are Unsplash stock and the films Pexels stock; both licences permit commercial
   use, but neither shows your goods, and the campaign captions name products
   the models are not actually carrying.
 - Wire the appointment and correspondence forms to a real endpoint.
-- Add the Privacy, Terms, Right of withdrawal and Cookie pages the footer links.
+- Add the Privacy, Terms, Returns and Cookie pages the footer links.
 - Connect a payment provider, or keep checkout closed and take orders by
   telephone as the drawer currently says.
 
