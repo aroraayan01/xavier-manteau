@@ -1,10 +1,12 @@
-# Xomexo — maison de maroquinerie
+# Xavier Manteau — maison de maroquinerie
 
 Static storefront for **xomexo.com**. Plain HTML, CSS and vanilla JS. No build
 step, no dependencies, no server-side code. Deploys by copying files.
 
 Rebuilt November 2026 from an Indian handicrafts shop into a European luxury
-leather house. The old pages are gone; `.htaccess` 301s the retired URLs.
+leather house, and renamed from Xomexo to **Xavier Manteau** on 2026-11-28. The
+domain is still `xomexo.com` and the mailbox is still `hello@xomexo.com`: the
+brand changed, the infrastructure did not. The old pages are gone; `.htaccess` 301s the retired URLs.
 
 ## Pages
 
@@ -23,7 +25,7 @@ Retired, with 301s in `.htaccess`: `shop.html` → `collections.html`,
 ## What works
 
 - **Bag** — add, increase, decrease, remove, subtotal, slide-out drawer,
-  persisted in `localStorage` (`xomexo.bag.v1`). Lines whose product no longer
+  persisted in `localStorage` (`manteau.bag.v1`). Lines whose product no longer
   exists are dropped on load, so a catalogue change cannot corrupt a saved bag.
 - **Category rail** — filters the collection, writes `?c=bags` to the URL, and
   restores from that URL on load.
@@ -134,7 +136,7 @@ Do not pull as root; suexec will not serve root-owned files.
 real registered company and must be replaced or removed before the site takes an
 order.**
 
-- **The European heritage is fiction.** "Maison Xomexo, Paris", "Depuis 1987",
+- **The European heritage is fiction.** "Maison Xavier Manteau, Paris" (a person's name as a house name reads as a real founder called Xavier Manteau), "Depuis 1987",
   the 1987 repair-bench origin story, the 1993 first billfold, the rue de
   Sévigné salon, the Florence atelier on Via dei Serragli, the Paris telephone
   number, "eleven people", "four tanneries", "thirty-nine years", the

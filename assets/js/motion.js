@@ -1,4 +1,4 @@
-/* Xomexo — motion layer.
+/* Xavier Manteau — motion layer.
    GSAP + ScrollTrigger + Lenis, all vendored under assets/js/vendor.
 
    Load order matters: products.js, main.js, the three vendor files, then this.

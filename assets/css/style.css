@@ -1,5 +1,5 @@
 /* ==========================================================================
-   XOMEXO — Maison de maroquinerie
+   XAVIER MANTEAU — Maison de maroquinerie
    assets/css/style.css
    ========================================================================== */
 
@@ -148,13 +148,16 @@ p  { margin: 0 0 1.4em; }
 
 .brand {
   font-family: var(--serif);
-  font-size: 1.65rem;
+  font-size: 1.4rem;
   font-weight: 300;
-  letter-spacing: .38em;
+  letter-spacing: .26em;
   text-transform: uppercase;
-  text-indent: .38em;
+  text-indent: .26em;
   white-space: nowrap;
 }
+/* fourteen letters: step the wordmark down before it crowds the nav or the bag */
+@media (max-width: 1240px) { .brand { font-size: 1.2rem; letter-spacing: .2em; text-indent: .2em; } }
+@media (max-width: 620px)  { .brand { font-size: .98rem; letter-spacing: .16em; text-indent: .16em; } }
 .brand small {
   display: block;
   font-family: var(--sans);
@@ -472,3 +475,19 @@ select.field { appearance: none; background-image: none; }
 }
 
 .hero-shell { position: relative; }
+
+/* With a fourteen-letter wordmark the full nav stops fitting below ~1100px, so
+   it collapses into the menu earlier than the rest of the layout. top: 100%
+   hangs the panel off the header whatever its height (88px here, 76px below
+   960px), so this can sit after the 960px block without fighting it. */
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .burger { display: block; }
+  .utils { margin-left: auto; } /* the nav's auto margins did this; with it hidden, nothing else will */
+  .nav.is-open {
+    display: grid; gap: .4rem; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--hair);
+    padding: 1.6rem var(--gutter) 2rem;
+  }
+  .nav.is-open a { padding-block: .8rem; font-size: .6875rem; }
+}

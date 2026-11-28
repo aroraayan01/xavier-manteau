@@ -1,5 +1,5 @@
 /* ==========================================================================
-   XOMEXO — motion layer
+   XAVIER MANTEAU — motion layer
    Campaign film, pinned sequences and scroll reveals.
 
    Every "before" state below is scoped to html.has-motion, which motion.js
@@ -21,9 +21,9 @@ html.lenis, html.lenis body { height: auto; }
 html.has-motion.is-opening .curtain { display: grid; }
 .curtain-word {
   font-family: var(--serif); font-weight: 300; color: #efece6;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  letter-spacing: .5em; text-indent: .5em; text-transform: uppercase;
-  overflow: hidden;
+  font-size: clamp(1rem, 2.6vw, 2.1rem);
+  letter-spacing: .4em; text-indent: .4em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden;
 }
 .curtain-word span { display: inline-block; }
 

@@ -1,10 +1,10 @@
-/* Xomexo — front-end behaviour.
+/* Xavier Manteau — front-end behaviour.
    No framework, no build step. Degrades to plain HTML with JS off. */
 (function () {
   'use strict';
 
-  var PRODUCTS = window.XOMEXO_PRODUCTS || [];
-  var BAG_KEY = 'xomexo.bag.v1';
+  var PRODUCTS = window.MANTEAU_PRODUCTS || [];
+  var BAG_KEY = 'manteau.bag.v1';
 
   /* ---------------------------------------------------------------- utils */
 
@@ -221,7 +221,7 @@
     if (!root) return;
 
     var p = byId(new URLSearchParams(location.search).get('id')) || PRODUCTS[0];
-    document.title = p.name + ' — Xomexo';
+    document.title = p.name + ' — Xavier Manteau';
 
     var crumb = $('[data-crumb]');
     if (crumb) crumb.textContent = p.name;
@@ -267,7 +267,7 @@
     ld.textContent = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Product',
       name: p.name, image: location.origin + '/' + p.img, description: p.lead,
-      brand: { '@type': 'Brand', name: 'Xomexo' }, material: p.material,
+      brand: { '@type': 'Brand', name: 'Xavier Manteau' }, material: p.material,
       offers: {
         '@type': 'Offer', priceCurrency: 'EUR', price: p.price,
         availability: 'https://schema.org/InStock'
@@ -318,7 +318,7 @@
   /* ----------------------------------------------------------------- init */
 
   document.addEventListener('DOMContentLoaded', function () {
-    try { localStorage.removeItem('xomexo.cart.v1'); } catch (e) {} // retired key
+    try { localStorage.removeItem('xomexo.cart.v1'); localStorage.removeItem('xomexo.bag.v1'); } catch (e) {} // retired keys from earlier names
 
     initFeatured();
     initHScroll();

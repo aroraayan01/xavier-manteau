@@ -1,7 +1,7 @@
-/* Xomexo — the collection.
+/* Xavier Manteau — the collection.
    One array drives the collection grid, the product pages and the bag. */
 
-window.XOMEXO_PRODUCTS = [
+window.MANTEAU_PRODUCTS = [
 
   /* ---------------------------------------------------------------- bags */
   {
