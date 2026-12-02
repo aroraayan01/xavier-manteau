@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/js/
 
-Sitemap: https://xomexo.com/sitemap.xml
+Sitemap: https://xaviermanteau.com/sitemap.xml

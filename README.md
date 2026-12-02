@@ -1,12 +1,11 @@
 # Xavier Manteau — leather house, Melbourne
 
-Static storefront for **xomexo.com**. Plain HTML, CSS and vanilla JS. No build
+Static storefront for **xaviermanteau.com**. Plain HTML, CSS and vanilla JS. No build
 step, no dependencies, no server-side code. Deploys by copying files.
 
 Rebuilt November 2026 from an Indian handicrafts shop into a luxury
 leather house (set in Paris at first, moved to Melbourne and AUD on 2026-11-28), and renamed from Xomexo to **Xavier Manteau** on 2026-11-28. The
-domain is still `xomexo.com` and the mailbox is still `hello@xomexo.com`: the
-brand changed, the infrastructure did not. The old pages are gone; `.htaccess` 301s the retired URLs.
+domain is `xaviermanteau.com` (since 2026-12-02; xomexo.com now belongs to the Xomexo store) and the mailbox is `hello@xaviermanteau.com`. brand changed, the infrastructure did not. The old pages are gone; `.htaccess` 301s the retired URLs.
 
 ## Pages
 
@@ -121,11 +120,11 @@ page, take the CDN path from its og:image tag, and fetch that directly.
 
 ## Deploying
 
-Served from `/home/grapme/public_html/xomexo.com` on the cPanel box, which is a
+Served from `/home/grapme/public_html/xaviermanteau.com` on the cPanel box, which is a
 git checkout of this repo:
 
 ```bash
-su - grapme -c 'cd ~/public_html/xomexo.com && git pull'
+su - grapme -c 'cd ~/public_html/xaviermanteau.com && git pull'
 ```
 
 Do not pull as root; suexec will not serve root-owned files.
@@ -156,5 +155,5 @@ order.**
 - Connect a payment provider, or keep checkout closed and take orders by
   telephone as the drawer currently says.
 
-The mailbox is real: `hello@xomexo.com`, with `trade@` and `makers@` forwarding
+The mailbox should be `hello@xaviermanteau.com` (create it in cPanel), with `trade@` and `makers@` forwarding
 into it. SPF, DKIM and DMARC are published.
